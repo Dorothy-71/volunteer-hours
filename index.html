@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f472b6">
+<meta name="theme-color" content="#FFD8E6">
 <title>志愿工时</title>
 <style>
   :root {
-    --pink: #f472b6;
-    --pink-dark: #ec4899;
-    --pink-light: #fdf2f8;
-    --green: #10b981;
-    --green-dark: #059669;
-    --green-light: #d1fae5;
-    --amber: #f59e0b;
-    --amber-light: #fef3c7;
-    --bg: #f4f5f7;
+    --pink: #FFD8E6;
+    --pink-2: #F6B8D0;
+    --pink-3: #FFEDF4;
+    --violet: #6B577A;
+    --violet-2: #9A8BA8;
+    --cream: #FFE9A5;
+    --cream-2: #F2D178;
+    --bg: #FFF6FA;
     --card: #ffffff;
-    --text: #1f2937;
-    --text-2: #6b7280;
-    --border: #e5e7eb;
-    --danger: #dc2626;
+    --text: #6B577A;
+    --text-2: #9A8BA8;
+    --border: #F2E3EB;
+    --danger: #E26D8A;
     --radius: 14px;
-    --shadow: 0 1px 3px rgba(0,0,0,.08);
+    --shadow: 0 1px 3px rgba(107,87,122,.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    background: var(--bg);
+    background: linear-gradient(180deg, #FFF6FA, #FFEDF4);
     color: var(--text);
     line-height: 1.5;
     padding-bottom: 90px;
@@ -36,8 +35,8 @@
 
   /* 顶部 */
   .header {
-    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
-    color: #fff;
+    background: linear-gradient(135deg, var(--pink), var(--pink-2));
+    color: var(--violet);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
@@ -45,31 +44,31 @@
   .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .header h1 { font-size: 20px; font-weight: 700; }
   .goal-edit {
-    background: rgba(255,255,255,.2);
+    background: rgba(255,255,255,.55);
     border: none;
-    color: #fff;
+    color: var(--violet);
     font-size: 12px;
     padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
   }
-  .goal-edit:active { background: rgba(255,255,255,.35); }
-  .goal-line { font-size: 14px; opacity: .95; margin-bottom: 12px; }
+  .goal-edit:active { background: rgba(255,255,255,.8); }
+  .goal-line { font-size: 14px; color: var(--violet); margin-bottom: 12px; }
   .goal-line b { font-size: 24px; font-weight: 800; }
   .progress-track {
     height: 14px;
-    background: rgba(255,255,255,.25);
+    background: rgba(255,255,255,.6);
     border-radius: 999px;
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
     width: 0;
-    background: #fff;
+    background: var(--cream);
     border-radius: 999px;
     transition: width .5s ease, background .3s ease;
   }
-  .progress-fill.full { background: #fde047; }
+  .progress-fill.full { background: var(--cream-2); }
   .progress-nums {
     display: flex;
     justify-content: space-between;
@@ -79,7 +78,7 @@
   }
   .progress-nums b { font-size: 16px; }
   .progress-nums .pct { font-size: 18px; font-weight: 800; }
-  .progress-sub { font-size: 12px; opacity: .92; margin-top: 4px; }
+  .progress-sub { font-size: 12px; color: var(--violet-2); margin-top: 4px; }
 
   /* 列表 */
   .section-title {
@@ -100,18 +99,18 @@
     padding: 14px 16px;
     margin-bottom: 10px;
     box-shadow: var(--shadow);
-    border-left: 4px solid var(--green);
+    border-left: 4px solid var(--cream);
     display: flex;
     align-items: center;
     gap: 12px;
   }
-  .item.registered { border-left-color: var(--amber); }
+  .item.registered { border-left-color: #E3D3EC; }
   .item-body { flex: 1; min-width: 0; }
-  .item-name { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item-name { font-size: 16px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .item-meta { font-size: 13px; color: var(--text-2); margin-top: 2px; }
   .item-hours { text-align: right; }
-  .item-hours .num { font-size: 22px; font-weight: 800; color: var(--green); }
-  .item.registered .item-hours .num { color: var(--amber); }
+  .item-hours .num { font-size: 22px; font-weight: 800; color: var(--violet); }
+  .item.registered .item-hours .num { color: var(--violet-2); }
   .item-hours .unit { font-size: 12px; color: var(--text-2); }
   .badge {
     display: inline-block;
@@ -121,8 +120,8 @@
     font-weight: 600;
     margin-top: 4px;
   }
-  .badge.done { background: var(--green-light); color: var(--green-dark); }
-  .badge.registered { background: var(--amber-light); color: var(--amber); }
+  .badge.done { background: var(--cream); color: var(--violet); }
+  .badge.registered { background: #EFE6F2; color: var(--violet-2); }
   .item-actions { display: flex; flex-direction: column; gap: 6px; }
   .btn-sm {
     border: none;
@@ -132,9 +131,9 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn-done { background: var(--green-light); color: var(--green-dark); }
-  .btn-edit { background: #eef2ff; color: #4f46e5; }
-  .btn-del { background: #fee2e2; color: var(--danger); }
+  .btn-done { background: var(--cream); color: var(--violet); }
+  .btn-edit { background: var(--pink-3); color: var(--violet); }
+  .btn-del { background: #FBE4EA; color: var(--danger); }
 
   /* 悬浮添加按钮 */
   .fab {
@@ -144,11 +143,11 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: var(--pink);
+    background: var(--violet);
     color: #fff;
     font-size: 30px;
     border: none;
-    box-shadow: 0 4px 14px rgba(244,114,182,.4);
+    box-shadow: 0 4px 14px rgba(107,87,122,.35);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -200,7 +199,7 @@
     font-size: 16px;
     outline: none;
   }
-  .field input:focus { border-color: var(--pink); }
+  .field input:focus { border-color: var(--pink-2); }
   .seg { display: flex; gap: 8px; }
   .seg label {
     flex: 1;
@@ -212,11 +211,11 @@
     cursor: pointer;
   }
   .seg input { display: none; }
-  .seg input:checked + span { color: var(--pink-dark); font-weight: 600; }
-  .seg label:has(input:checked) { border-color: var(--pink); background: var(--pink-light); }
+  .seg input:checked + span { color: var(--violet); font-weight: 600; }
+  .seg label:has(input:checked) { border-color: var(--pink-2); background: var(--pink); }
   .sheet-btns { display: flex; gap: 10px; margin-top: 20px; }
   .sheet-btns button { flex: 1; padding: 13px; border-radius: 10px; font-size: 16px; cursor: pointer; border: none; }
-  .btn-primary { background: var(--pink); color: #fff; font-weight: 600; }
+  .btn-primary { background: var(--violet); color: #fff; font-weight: 600; }
   .btn-cancel { background: #f3f4f6; color: var(--text); }
   .hint { font-size: 12px; color: var(--text-2); margin-top: -6px; margin-bottom: 14px; }
 </style>
