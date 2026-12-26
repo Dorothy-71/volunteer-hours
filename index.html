@@ -93,6 +93,12 @@
     background: var(--done-color);
   }
   .progress-label.registered::before { background: var(--registered-color); }
+  .progress-forecast {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.55);
+  }
+  .progress-forecast[hidden] { display: none; }
 
   /* 列表 */
   .section-title {
@@ -254,6 +260,10 @@
         <span class="progress-label registered" id="regVal">已报名预计 0 小时</span>
         <span id="remainVal">还差 40 小时</span>
       </div>
+      <div class="progress-nums progress-sub progress-forecast" id="forecast" hidden>
+        <span>已报名活动全部完成后</span>
+        <strong id="forecastVal"></strong>
+      </div>
     </div>
 
     <div class="section-title">已完成</div>
@@ -372,11 +382,22 @@
 
     var remainEl = document.getElementById('remainVal');
     if (remaining > 0) {
-      remainEl.textContent = '还差 ' + fmt(remaining) + ' 小时';
+      remainEl.textContent = '目前还差 ' + fmt(remaining) + ' 小时';
     } else if (remaining < 0) {
       remainEl.textContent = '已超额 ' + fmt(-remaining) + ' 小时';
     } else {
       remainEl.textContent = '已达成目标';
+    }
+
+    document.getElementById('forecast').hidden = reg.length === 0;
+    var projectedRemaining = Math.round((remaining - regSum) * 100) / 100;
+    var forecastEl = document.getElementById('forecastVal');
+    if (projectedRemaining > 0) {
+      forecastEl.textContent = '预计还差 ' + fmt(projectedRemaining) + ' 小时';
+    } else if (projectedRemaining < 0) {
+      forecastEl.textContent = '预计超出目标 ' + fmt(-projectedRemaining) + ' 小时';
+    } else {
+      forecastEl.textContent = '预计刚好达标';
     }
 
     document.getElementById('doneList').innerHTML = renderList(done);
