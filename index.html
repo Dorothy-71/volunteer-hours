@@ -94,11 +94,13 @@
   }
   .progress-label.registered::before { background: var(--registered-color); }
   .progress-forecast {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,.55);
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.58);
+    font-size: 13px;
   }
-  .progress-forecast[hidden] { display: none; }
+  .progress-forecast strong { font-size: 15px; }
 
   /* 列表 */
   .section-title {
@@ -260,7 +262,7 @@
         <span class="progress-label registered" id="regVal">已报名预计 0 小时</span>
         <span id="remainVal">还差 40 小时</span>
       </div>
-      <div class="progress-nums progress-sub progress-forecast" id="forecast" hidden>
+      <div class="progress-nums progress-sub progress-forecast" id="forecast" aria-live="polite">
         <span>已报名活动全部完成后</span>
         <strong id="forecastVal"></strong>
       </div>
@@ -389,7 +391,6 @@
       remainEl.textContent = '已达成目标';
     }
 
-    document.getElementById('forecast').hidden = reg.length === 0;
     var projectedRemaining = Math.round((remaining - regSum) * 100) / 100;
     var forecastEl = document.getElementById('forecastVal');
     if (projectedRemaining > 0) {
