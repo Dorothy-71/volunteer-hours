@@ -35,12 +35,15 @@
 
   /* 顶部 */
   .header {
+    --done-color: #FFD369;
+    --registered-color: #FFF0B9;
     background: linear-gradient(135deg, var(--pink), var(--pink-2));
     color: var(--violet);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
   }
+  .header.full { --done-color: var(--cream-2); }
   .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .header h1 { font-size: 20px; font-weight: 700; }
   .goal-edit {
@@ -56,19 +59,20 @@
   .goal-line { font-size: 14px; color: var(--violet); margin-bottom: 12px; }
   .goal-line b { font-size: 24px; font-weight: 800; }
   .progress-track {
+    display: flex;
     height: 14px;
     background: rgba(255,255,255,.6);
     border-radius: 999px;
     overflow: hidden;
   }
   .progress-fill {
-    height: 100%;
+    flex: none;
     width: 0;
-    background: var(--cream);
-    border-radius: 999px;
+    background: var(--done-color);
     transition: width .5s ease, background .3s ease;
   }
-  .progress-fill.full { background: var(--cream-2); }
+  .progress-fill.registered { background: var(--registered-color); }
+  .progress-fill:last-child, .progress-fill.solo { border-radius: 0 999px 999px 0; }
   .progress-nums {
     display: flex;
     justify-content: space-between;
@@ -78,7 +82,17 @@
   }
   .progress-nums b { font-size: 16px; }
   .progress-nums .pct { font-size: 18px; font-weight: 800; }
-  .progress-sub { font-size: 12px; color: var(--violet-2); margin-top: 4px; }
+  .progress-sub { margin-top: 4px; font-size: 12px; flex-wrap: wrap; gap: 2px 8px; }
+  .progress-label::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: var(--done-color);
+  }
+  .progress-label.registered::before { background: var(--registered-color); }
 
   /* 列表 */
   .section-title {
@@ -228,13 +242,18 @@
         <button class="goal-edit" id="goalEdit">修改目标</button>
       </div>
       <div class="goal-line">目标 <b id="goalVal">40</b> 小时</div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-fill registered" id="registeredFill"></div>
+      </div>
       <div class="progress-nums">
-        <span>已完成 <b id="doneNum">0</b> 小时</span>
+        <span class="progress-label">已完成 <b id="doneNum">0</b> 小时</span>
         <span class="pct" id="pctVal">0%</span>
       </div>
-      <div class="progress-sub" id="remainVal">还差 40 小时</div>
-      <div class="progress-sub" id="regVal">已报名预计 0 小时</div>
+      <div class="progress-nums progress-sub">
+        <span class="progress-label registered" id="regVal">已报名预计 0 小时</span>
+        <span id="remainVal">还差 40 小时</span>
+      </div>
     </div>
 
     <div class="section-title">已完成</div>
@@ -339,13 +358,17 @@
     var pct = goal > 0 ? doneSum / goal * 100 : 0;
     var remaining = goal - doneSum;
     var fill = goal > 0 ? Math.min(pct, 100) : 0;
+    var registeredFill = goal > 0 ? Math.min(regSum / goal * 100, 100 - fill) : 0;
 
     document.getElementById('goalVal').textContent = fmt(goal);
     document.getElementById('doneNum').textContent = fmt(doneSum);
     document.getElementById('pctVal').textContent = Math.round(pct) + '%';
     document.getElementById('regVal').textContent = '已报名预计 ' + fmt(regSum) + ' 小时';
-    document.getElementById('progressFill').style.width = fill + '%';
-    document.getElementById('progressFill').classList.toggle('full', doneSum >= goal);
+    document.querySelector('.header').classList.toggle('full', doneSum >= goal);
+    var doneBar = document.getElementById('progressFill');
+    doneBar.style.width = fill + '%';
+    doneBar.classList.toggle('solo', registeredFill === 0);
+    document.getElementById('registeredFill').style.width = registeredFill + '%';
 
     var remainEl = document.getElementById('remainVal');
     if (remaining > 0) {
