@@ -94,12 +94,12 @@
   }
   .progress-label.registered::before { background: var(--registered-color); }
   .progress-forecast {
-    margin-top: 8px;
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: rgba(255,255,255,.25);
+    margin-top: 4px;
+    text-align: right;
+    font-size: 11px;
+    color: #745D7A;
   }
-  .progress-forecast strong { font-weight: 500; }
+  .progress-forecast span { white-space: nowrap; }
 
   /* 列表 */
   .section-title {
@@ -261,10 +261,7 @@
         <span class="progress-label registered" id="regVal">已报名预计 0 小时</span>
         <span id="remainVal">还差 40 小时</span>
       </div>
-      <div class="progress-nums progress-sub progress-forecast" id="forecast" aria-live="polite">
-        <span>已报名活动全部完成后</span>
-        <strong id="forecastVal"></strong>
-      </div>
+      <p class="progress-forecast" id="forecast" aria-live="polite">已报名活动全部完成后，<span id="forecastVal"></span></p>
     </div>
 
     <div class="section-title">已完成</div>
